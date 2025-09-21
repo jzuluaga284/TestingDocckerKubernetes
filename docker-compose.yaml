@@ -1,0 +1,20 @@
+version: '3.7'
+
+services:
+  
+  consult-info-user:
+    image: juanfer960/testing-docker-kubernetes-v2:latest
+    networks:
+      - mynetwork
+    ports:
+      - "8100:8100"
+    depends_on:
+      - info-user
+
+  info-user:
+    image: juanfer960/testing-docker-kubernetes:info-user
+
+    ports:
+      - "8000:8000"
+
+
